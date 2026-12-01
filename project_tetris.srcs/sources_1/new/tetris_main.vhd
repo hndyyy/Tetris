@@ -39,26 +39,26 @@ architecture Behavioral of tetris_main is
 	-----------------
 	-- Piece States and Data
 	-----------------
-	constant PS_None : unsigned(4 downto 0) := to_unsigned(0, 5);
-	constant PS_O_1  : unsigned(4 downto 0) := to_unsigned(1, 5);
-	constant PS_I_1  : unsigned(4 downto 0) := to_unsigned(2, 5);
-	constant PS_I_2  : unsigned(4 downto 0) := to_unsigned(3, 5);
-	constant PS_S_1  : unsigned(4 downto 0) := to_unsigned(4, 5);
-	constant PS_S_2  : unsigned(4 downto 0) := to_unsigned(5, 5);
-	constant PS_Z_1  : unsigned(4 downto 0) := to_unsigned(6, 5);
-	constant PS_Z_2  : unsigned(4 downto 0) := to_unsigned(7, 5);
-	constant PS_L_1  : unsigned(4 downto 0) := to_unsigned(8, 5);
-	constant PS_L_2  : unsigned(4 downto 0) := to_unsigned(9, 5);
-	constant PS_L_3  : unsigned(4 downto 0) := to_unsigned(10, 5);
-	constant PS_L_4  : unsigned(4 downto 0) := to_unsigned(11, 5);
-	constant PS_J_1  : unsigned(4 downto 0) := to_unsigned(12, 5);
-	constant PS_J_2  : unsigned(4 downto 0) := to_unsigned(13, 5);
-	constant PS_J_3  : unsigned(4 downto 0) := to_unsigned(14, 5);
-	constant PS_J_4  : unsigned(4 downto 0) := to_unsigned(15, 5);
-	constant PS_T_1  : unsigned(4 downto 0) := to_unsigned(16, 5);
-	constant PS_T_2  : unsigned(4 downto 0) := to_unsigned(17, 5);
-	constant PS_T_3  : unsigned(4 downto 0) := to_unsigned(18, 5);
-	constant PS_T_4  : unsigned(4 downto 0) := to_unsigned(19, 5);
+	constant PS_None : unsigned(4 downto 0) := "00000";
+	constant PS_O_1  : unsigned(4 downto 0) := "00001";
+	constant PS_I_1  : unsigned(4 downto 0) := "00010";
+	constant PS_I_2  : unsigned(4 downto 0) := "00011";
+	constant PS_S_1  : unsigned(4 downto 0) := "00100";
+	constant PS_S_2  : unsigned(4 downto 0) := "00101";
+	constant PS_Z_1  : unsigned(4 downto 0) := "00110";
+	constant PS_Z_2  : unsigned(4 downto 0) := "00111";
+	constant PS_L_1  : unsigned(4 downto 0) := "01000";
+	constant PS_L_2  : unsigned(4 downto 0) := "01001";
+	constant PS_L_3  : unsigned(4 downto 0) := "01010";
+	constant PS_L_4  : unsigned(4 downto 0) := "01011";
+	constant PS_J_1  : unsigned(4 downto 0) := "01100";
+	constant PS_J_2  : unsigned(4 downto 0) := "01101";
+	constant PS_J_3  : unsigned(4 downto 0) := "01110";
+	constant PS_J_4  : unsigned(4 downto 0) := "01111";
+	constant PS_T_1  : unsigned(4 downto 0) := "10000";
+	constant PS_T_2  : unsigned(4 downto 0) := "10001";
+	constant PS_T_3  : unsigned(4 downto 0) := "10010";
+	constant PS_T_4  : unsigned(4 downto 0) := "10011";
 
 	constant PSd_O_1 : STD_LOGIC_VECTOR(15 downto 0) := "0110011000000000";
 	constant PSd_I_1 : STD_LOGIC_VECTOR(15 downto 0) := "0100010001000100";
@@ -83,21 +83,21 @@ architecture Behavioral of tetris_main is
 	-----------------
 	-- Game States
 	-----------------
-	constant S_Start            : unsigned(4 downto 0) := to_unsigned(0, 5);  -- The very first state - wait for user to start a new game
-	constant S_Initialize       : unsigned(4 downto 0) := to_unsigned(1, 5);  -- this state initializes a new game
-	constant S_GenerateNewPiece : unsigned(4 downto 0) := to_unsigned(2, 5);  -- Generate a new active piece
-	constant S_Idle             : unsigned(4 downto 0) := to_unsigned(3, 5);  -- main game state. Accepts tick event or user input
-	constant S_MoveLeft         : unsigned(4 downto 0) := to_unsigned(4, 5);  -- increments active piece shift amount 
-	constant S_MoveRight        : unsigned(4 downto 0) := to_unsigned(5, 5);  -- decrements active piece shift amount
-	constant S_Spin             : unsigned(4 downto 0) := to_unsigned(6, 5);  -- spins piece by changing Active Piece PS
-	constant S_SpinCorrection   : unsigned(4 downto 0) := to_unsigned(7, 5);  -- Corrects active piece position after rotating piece
-	constant S_Wait             : unsigned(4 downto 0) := to_unsigned(8, 5);  -- just a wait state for debouncing input
-	constant S_Tick             : unsigned(4 downto 0) := to_unsigned(9, 5);  -- process a game tick (check for piece settling/dropping piece 1 row)
-	constant S_CleanFullRows    : unsigned(4 downto 0) := to_unsigned(10, 5); -- clean all the complete rows
-	constant S_CleanEmptyRows   : unsigned(4 downto 0) := to_unsigned(11, 5); -- remove empty rows and shift floating rows down
-	constant S_CheckLoss        : unsigned(4 downto 0) := to_unsigned(12, 5); -- Check if the user has lost
-	constant S_GameOver         : unsigned(4 downto 0) := to_unsigned(13, 5); -- Game over state - stop and wait for user to start new game
-	constant S_Pause            : unsigned(4 downto 0) := to_unsigned(14, 5); -- Pause
+	constant S_Start            : unsigned(4 downto 0) := "00000";  -- The very first state - wait for user to start a new game
+	constant S_Initialize       : unsigned(4 downto 0) := "00001";  -- this state initializes a new game
+	constant S_GenerateNewPiece : unsigned(4 downto 0) := "00010";  -- Generate a new active piece
+	constant S_Idle             : unsigned(4 downto 0) := "00011";  -- main game state. Accepts tick event or user input
+	constant S_MoveLeft         : unsigned(4 downto 0) := "00100";  -- increments active piece shift amount 
+	constant S_MoveRight        : unsigned(4 downto 0) := "00101";  -- decrements active piece shift amount
+	constant S_Spin             : unsigned(4 downto 0) := "00110";  -- spins piece by changing Active Piece PS
+	constant S_SpinCorrection   : unsigned(4 downto 0) := "00111";  -- Corrects active piece position after rotating piece
+	constant S_Wait             : unsigned(4 downto 0) := "01000";  -- just a wait state for debouncing input
+	constant S_Tick             : unsigned(4 downto 0) := "01001";  -- process a game tick (check for piece settling/dropping piece 1 row)
+	constant S_CleanFullRows    : unsigned(4 downto 0) := "01010"; -- clean all the complete rows
+	constant S_CleanEmptyRows   : unsigned(4 downto 0) := "01011"; -- remove empty rows and shift floating rows down
+	constant S_CheckLoss        : unsigned(4 downto 0) := "01100"; -- Check if the user has lost
+	constant S_GameOver         : unsigned(4 downto 0) := "01101"; -- Game over state - stop and wait for user to start new game
+	constant S_Pause            : unsigned(4 downto 0) := "01110"; -- Pause
 
 	signal Grid_Mask : STD_LOGIC_VECTOR(199 downto 0) := (others => '0');
 
@@ -451,7 +451,7 @@ begin
 					end if;
 				when S_CleanFullRows =>
 					if Game_State_Counter = 0 then
-						Grid_Mask <= ROW_MASK & (189 downto 0 => '0');
+						Grid_Mask <= ROW_MASK & STD_LOGIC_VECTOR'(189 downto 0 => '0');
 						Row_Elim_Counter <= "000";
 					else
 						if unsigned(Grid_Mask) /= 0 and (Grid_Mask and Grid_Settled) = Grid_Mask then

@@ -47,8 +47,8 @@ architecture Behavioral of tetris_vga2 is
 
     signal GridA_Buff : STD_LOGIC_VECTOR(199 downto 0) := (others => '0');
     signal GridB_Buff : STD_LOGIC_VECTOR(199 downto 0) := (others => '0');
-    signal a : STD_LOGIC_VECTOR(9 downto 0);
-    signal b : STD_LOGIC_VECTOR(9 downto 0);
+    signal row_a : STD_LOGIC_VECTOR(9 downto 0);
+    signal row_b : STD_LOGIC_VECTOR(9 downto 0);
 
     -- Function to check if a bit position should NOT be white
     function is_trapezium_space(row : unsigned(7 downto 0); col : integer) return boolean is
@@ -93,8 +93,8 @@ begin
     HSync <= HSync_reg;
 
     ShiftedHorizontalCounter <= HorizontalCounter(9 downto 4);
-    a <= GridA_Buff(199 downto 190);
-    b <= GridB_Buff(199 downto 190);
+    row_a <= GridA_Buff(199 downto 190);
+    row_b <= GridB_Buff(199 downto 190);
     pxl_clk <= clock_divider(1);
 
     row <= resize((VerticalCounter - TBORDER_END) / 16, 8);
@@ -174,9 +174,9 @@ begin
                     case to_integer(ShiftedHorizontalCounter) is
                         when SHIFTED_HGAME_START =>
                             if is_trapezium_space(row, 0) then
-                                if (a(9) and b(9)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(9) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(9) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(9) and row_b(9)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(9) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(9) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -184,9 +184,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 1 =>
                             if is_trapezium_space(row, 1) then
-                                if (a(8) and b(8)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(8) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(8) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(8) and row_b(8)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(8) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(8) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -194,9 +194,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 2 =>
                             if is_trapezium_space(row, 2) then
-                                if (a(7) and b(7)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(7) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(7) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(7) and row_b(7)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(7) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(7) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -204,9 +204,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 3 =>
                             if is_trapezium_space(row, 3) then
-                                if (a(6) and b(6)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(6) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(6) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(6) and row_b(6)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(6) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(6) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -214,9 +214,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 4 =>
                             if is_trapezium_space(row, 4) then
-                                if (a(5) and b(5)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(5) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(5) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(5) and row_b(5)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(5) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(5) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -224,9 +224,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 5 =>
                             if is_trapezium_space(row, 5) then
-                                if (a(4) and b(4)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(4) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(4) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(4) and row_b(4)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(4) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(4) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -234,9 +234,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 6 =>
                             if is_trapezium_space(row, 6) then
-                                if (a(3) and b(3)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(3) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(3) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(3) and row_b(3)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(3) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(3) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -244,9 +244,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 7 =>
                             if is_trapezium_space(row, 7) then
-                                if (a(2) and b(2)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(2) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(2) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(2) and row_b(2)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(2) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(2) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -254,9 +254,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 8 =>
                             if is_trapezium_space(row, 8) then
-                                if (a(1) and b(1)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(1) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(1) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(1) and row_b(1)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(1) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(1) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else
@@ -264,9 +264,9 @@ begin
                             end if;
                         when SHIFTED_HGAME_START + 9 =>
                             if is_trapezium_space(row, 9) then
-                                if (a(0) and b(0)) = '1' then RGB <= COLOR_BOTH;
-                                elsif a(0) = '1' then RGB <= COLOR_GRIDA;
-                                elsif b(0) = '1' then RGB <= COLOR_GRIDB;
+                                if (row_a(0) and row_b(0)) = '1' then RGB <= COLOR_BOTH;
+                                elsif row_a(0) = '1' then RGB <= COLOR_GRIDA;
+                                elsif row_b(0) = '1' then RGB <= COLOR_GRIDB;
                                 else RGB <= COLOR_BACKGROUND;
                                 end if;
                             else

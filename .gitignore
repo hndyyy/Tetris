@@ -1,73 +1,67 @@
-# Vivado project files
+# ==============================================================================
+# AMD / Xilinx Vivado Build, Synthesis, Implementation & Simulation Outputs
+# ==============================================================================
+
+# Vivado auto-generated project directories
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.hbs/
+*.ioplanning/
+*.ip_user_files/
+*.runs/
+*.sim/
+xsim.dir/
+isim/
+
+# Vivado logs, journals, reports, checkpoints, and temp files
 *.jou
 *.log
 *.pb
 *.dcp
 *.rpt
 *.rpx
-*.backup.*
 *.vdi
+*.vds
 *.wdf
+*.str
+*.rst
+*.xpe
+*.backup.*
+*.backup
+*.bak
 vivado*.backup.jou
+vivado*.backup.log
+vivado*.str
+hs_err_pid*.log
 webtalk*
 usage_statistics_webtalk.*
 
-# Vivado simulation files
+# Vivado simulation artifacts
 *.wcfg
 *.wdb
-isim/
 *.exe
 
-# Vivado build directories
-.Xil/
-project_tetris.cache/
-project_tetris.hw/*/wave/
-project_tetris.runs/synth_1/*
-project_tetris.runs/impl_1/*
-!project_tetris.runs/synth_1/.gitkeep
-!project_tetris.runs/impl_1/.gitkeep
-
-# Keep run configuration but not outputs
-project_tetris.runs/synth_1/*.log
-project_tetris.runs/synth_1/*.rpt
-project_tetris.runs/impl_1/*.log
-project_tetris.runs/impl_1/*.rpt
-
-# IP user files
-project_tetris.ip_user_files/
-
-# Simulation files
-project_tetris.sim/
-
-# Generated files
+# Bitstream, programming & hardware export outputs
 *.bit
+*.bin
 *.ltx
 *.mcs
 *.prm
-*.bin
+*.xsa
+*.hdf
+*.bmm
+*.mmi
+*.rqs
 
-# OS specific
+# ==============================================================================
+# OS & Editor / IDE Files
+# ==============================================================================
 .DS_Store
 Thumbs.db
 *.swp
 *~
-
-# IDE specific
 .vscode/
 .idea/
 *.sublime-*
-
-# Backup files
-*.backup
-*.bak
-*~
-
-# Keep these important project files
-!*.xpr
-!*.xdc
-!*.v
-!*.vhd
-!*.tcl
-!*.bd
-!README.md
-!.gitignore

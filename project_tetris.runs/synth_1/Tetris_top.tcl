@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/sufya/Documents/kuchtohchalla/project_tetris.runs/synth_1/Tetris_top.tcl"
+  variable script "C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.runs/synth_1/Tetris_top.tcl"
   variable category "vivado_synth"
 }
 
@@ -55,44 +55,33 @@ if {$::dispatch::connected} {
   }
 }
 
-proc create_report { reportName command } {
-  set status "."
-  append status $reportName ".fail"
-  if { [file exists $status] } {
-    eval file delete [glob $status]
-  }
-  send_msg_id runtcl-4 info "Executing : $command"
-  set retval [eval catch { $command } msg]
-  if { $retval != 0 } {
-    set fp [open $status w]
-    close $fp
-    send_msg_id runtcl-5 warning "$msg"
-  }
-}
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 1
-set_param xicom.use_bs_reader 1
+set_param checkpoint.writeSynthRtdsInDcp 1
+set_param general.usePosixSpawnForFork 1
+set_param synth.incrementalSynthesisCache C:/Users/ACER/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-2868-Hahandy/incrSyn
+set_msg_config -id {Synth 8-256} -limit 10000
+set_msg_config -id {Synth 8-638} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir C:/Users/sufya/Documents/kuchtohchalla/project_tetris.cache/wt [current_project]
-set_property parent.project_path C:/Users/sufya/Documents/kuchtohchalla/project_tetris.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.cache/wt [current_project]
+set_property parent.project_path C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
-set_property target_language Verilog [current_project]
-set_property ip_output_repo c:/Users/sufya/Documents/kuchtohchalla/project_tetris.cache/ip [current_project]
+set_property target_language VHDL [current_project]
+set_property ip_output_repo c:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib {
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/debouncer.v
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/key_input.v
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/tetris_main.v
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/tetris_seg.v
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/tetris_vga2.v
-  C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/sources_1/new/Tetris_top.v
+read_vhdl -library xil_defaultlib {
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/button_input.vhd
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/debouncer.vhd
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/tetris_main.vhd
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/tetris_seg.vhd
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/tetris_vga2.vhd
+  C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/sources_1/new/Tetris_top.vhd
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -103,8 +92,8 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/constrs_1/new/Basys3_Master.xdc
-set_property used_in_implementation false [get_files C:/Users/sufya/Documents/kuchtohchalla/project_tetris.srcs/constrs_1/new/Basys3_Master.xdc]
+read_xdc C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/constrs_1/new/Basys3_Master.xdc
+set_property used_in_implementation false [get_files C:/Users/ACER/OneDrive/Documents/Tetris/project_tetris.srcs/constrs_1/new/Basys3_Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
@@ -112,6 +101,9 @@ close [open __synthesis_is_running__ w]
 OPTRACE "synth_design" START { }
 synth_design -top Tetris_top -part xc7a35tcpg236-1
 OPTRACE "synth_design" END { }
+if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
+ send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
+}
 
 
 OPTRACE "write_checkpoint" START { CHECKPOINT }
@@ -120,7 +112,7 @@ set_param constraints.enableBinaryConstraints false
 write_checkpoint -force -noxdef Tetris_top.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file Tetris_top_utilization_synth.rpt -pb Tetris_top_utilization_synth.pb"
+generate_parallel_reports -reports { "report_utilization -file Tetris_top_utilization_synth.rpt -pb Tetris_top_utilization_synth.pb"  } 
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]
